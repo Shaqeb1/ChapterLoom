@@ -1,0 +1,1256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://novel-studio.local/schemas/extraction-v1.json",
+  "title": "Novel Studio extraction proposals v1",
+  "description": "Portable application validation contract. Provider constrained-output support must be checked separately. IDs and temporal points are candidates requiring application validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "coverage",
+    "items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scene_id",
+        "revision_id",
+        "sha256"
+      ],
+      "properties": {
+        "scene_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "revision_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "start_utf16",
+          "end_utf16"
+        ],
+        "properties": {
+          "start_utf16": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_utf16": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 200
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "proposal_id",
+              "kind",
+              "evidence",
+              "certainty",
+              "reason",
+              "depends_on",
+              "effective",
+              "audience",
+              "payload"
+            ],
+            "properties": {
+              "proposal_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "kind": {
+                "const": "event"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                },
+                "minItems": 1,
+                "maxItems": 12
+              },
+              "certainty": {
+                "enum": [
+                  "explicit",
+                  "inferred"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 1200
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9_.:-]+$"
+                },
+                "minItems": 0,
+                "maxItems": 30,
+                "uniqueItems": true
+              },
+              "effective": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/effective"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "audience": {
+                "enum": [
+                  "public",
+                  "restricted",
+                  "author"
+                ]
+              },
+              "payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "description",
+                  "participants"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 6000
+                  },
+                  "participants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "entity",
+                        "role"
+                      ],
+                      "properties": {
+                        "entity": {
+                          "$ref": "#/$defs/entity_ref"
+                        },
+                        "role": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        }
+                      }
+                    },
+                    "minItems": 0,
+                    "maxItems": 40
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "proposal_id",
+              "kind",
+              "evidence",
+              "certainty",
+              "reason",
+              "depends_on",
+              "effective",
+              "audience",
+              "payload"
+            ],
+            "properties": {
+              "proposal_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "kind": {
+                "const": "state"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                },
+                "minItems": 1,
+                "maxItems": 12
+              },
+              "certainty": {
+                "enum": [
+                  "explicit",
+                  "inferred"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 1200
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9_.:-]+$"
+                },
+                "minItems": 0,
+                "maxItems": 30,
+                "uniqueItems": true
+              },
+              "effective": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/effective"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "audience": {
+                "enum": [
+                  "public",
+                  "restricted",
+                  "author"
+                ]
+              },
+              "payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "entity",
+                  "attribute",
+                  "value",
+                  "replaces_version_id"
+                ],
+                "properties": {
+                  "entity": {
+                    "$ref": "#/$defs/entity_ref"
+                  },
+                  "attribute": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "replaces_version_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9_.:-]+$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "proposal_id",
+              "kind",
+              "evidence",
+              "certainty",
+              "reason",
+              "depends_on",
+              "effective",
+              "audience",
+              "payload"
+            ],
+            "properties": {
+              "proposal_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "kind": {
+                "const": "relationship"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                },
+                "minItems": 1,
+                "maxItems": 12
+              },
+              "certainty": {
+                "enum": [
+                  "explicit",
+                  "inferred"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 1200
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9_.:-]+$"
+                },
+                "minItems": 0,
+                "maxItems": 30,
+                "uniqueItems": true
+              },
+              "effective": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/effective"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "audience": {
+                "enum": [
+                  "public",
+                  "restricted",
+                  "author"
+                ]
+              },
+              "payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "value",
+                  "replaces_version_id"
+                ],
+                "properties": {
+                  "subject": {
+                    "$ref": "#/$defs/entity_ref"
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "object": {
+                    "$ref": "#/$defs/entity_ref"
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "replaces_version_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9_.:-]+$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "proposal_id",
+              "kind",
+              "evidence",
+              "certainty",
+              "reason",
+              "depends_on",
+              "effective",
+              "audience",
+              "payload"
+            ],
+            "properties": {
+              "proposal_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "kind": {
+                "const": "proposition"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                },
+                "minItems": 1,
+                "maxItems": 12
+              },
+              "certainty": {
+                "enum": [
+                  "explicit",
+                  "inferred"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 1200
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9_.:-]+$"
+                },
+                "minItems": 0,
+                "maxItems": 30,
+                "uniqueItems": true
+              },
+              "effective": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/effective"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "audience": {
+                "enum": [
+                  "public",
+                  "restricted",
+                  "author"
+                ]
+              },
+              "payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "claim",
+                  "truth"
+                ],
+                "properties": {
+                  "claim": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "truth": {
+                    "enum": [
+                      "true",
+                      "false",
+                      "unknown"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "proposal_id",
+              "kind",
+              "evidence",
+              "certainty",
+              "reason",
+              "depends_on",
+              "effective",
+              "audience",
+              "payload"
+            ],
+            "properties": {
+              "proposal_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "kind": {
+                "const": "knowledge"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                },
+                "minItems": 1,
+                "maxItems": 12
+              },
+              "certainty": {
+                "enum": [
+                  "explicit",
+                  "inferred"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 1200
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9_.:-]+$"
+                },
+                "minItems": 0,
+                "maxItems": 30,
+                "uniqueItems": true
+              },
+              "effective": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/effective"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "audience": {
+                "enum": [
+                  "public",
+                  "restricted",
+                  "author"
+                ]
+              },
+              "payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "knower",
+                  "target",
+                  "stance",
+                  "replaces_version_id"
+                ],
+                "properties": {
+                  "knower": {
+                    "$ref": "#/$defs/entity_ref"
+                  },
+                  "target": {
+                    "$ref": "#/$defs/target_ref"
+                  },
+                  "stance": {
+                    "enum": [
+                      "knows",
+                      "believes",
+                      "suspects",
+                      "disbelieves"
+                    ]
+                  },
+                  "replaces_version_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9_.:-]+$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "proposal_id",
+              "kind",
+              "evidence",
+              "certainty",
+              "reason",
+              "depends_on",
+              "effective",
+              "audience",
+              "payload"
+            ],
+            "properties": {
+              "proposal_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "kind": {
+                "const": "name"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                },
+                "minItems": 1,
+                "maxItems": 12
+              },
+              "certainty": {
+                "enum": [
+                  "explicit",
+                  "inferred"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 1200
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9_.:-]+$"
+                },
+                "minItems": 0,
+                "maxItems": 30,
+                "uniqueItems": true
+              },
+              "effective": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/effective"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "audience": {
+                "enum": [
+                  "public",
+                  "restricted",
+                  "author"
+                ]
+              },
+              "payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "entity",
+                  "label",
+                  "name_type"
+                ],
+                "properties": {
+                  "entity": {
+                    "$ref": "#/$defs/entity_ref"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "name_type": {
+                    "enum": [
+                      "display",
+                      "alias",
+                      "title"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "proposal_id",
+              "kind",
+              "evidence",
+              "certainty",
+              "reason",
+              "depends_on",
+              "effective",
+              "audience",
+              "payload"
+            ],
+            "properties": {
+              "proposal_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "kind": {
+                "const": "lore"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                },
+                "minItems": 1,
+                "maxItems": 12
+              },
+              "certainty": {
+                "enum": [
+                  "explicit",
+                  "inferred"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 1200
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9_.:-]+$"
+                },
+                "minItems": 0,
+                "maxItems": 30,
+                "uniqueItems": true
+              },
+              "effective": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/effective"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "audience": {
+                "enum": [
+                  "public",
+                  "restricted",
+                  "author"
+                ]
+              },
+              "payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "subject",
+                  "claim"
+                ],
+                "properties": {
+                  "subject": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/entity_ref"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "claim": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 6000
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "proposal_id",
+              "kind",
+              "evidence",
+              "certainty",
+              "reason",
+              "depends_on",
+              "effective",
+              "audience",
+              "payload"
+            ],
+            "properties": {
+              "proposal_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "kind": {
+                "const": "summary"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                },
+                "minItems": 1,
+                "maxItems": 12
+              },
+              "certainty": {
+                "enum": [
+                  "explicit",
+                  "inferred"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 1200
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9_.:-]+$"
+                },
+                "minItems": 0,
+                "maxItems": 30,
+                "uniqueItems": true
+              },
+              "effective": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/effective"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "audience": {
+                "enum": [
+                  "public",
+                  "pov",
+                  "reader",
+                  "author"
+                ]
+              },
+              "payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text",
+                  "pov_entity",
+                  "covers_through_boundary_id",
+                  "world_through_id"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 12000
+                  },
+                  "pov_entity": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/entity_ref"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "covers_through_boundary_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9_.:-]+$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "world_through_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9_.:-]+$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "proposal_id",
+              "kind",
+              "evidence",
+              "certainty",
+              "reason",
+              "depends_on",
+              "effective",
+              "audience",
+              "payload"
+            ],
+            "properties": {
+              "proposal_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "kind": {
+                "const": "contradiction"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                },
+                "minItems": 1,
+                "maxItems": 12
+              },
+              "certainty": {
+                "enum": [
+                  "explicit",
+                  "inferred"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 1200
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9_.:-]+$"
+                },
+                "minItems": 0,
+                "maxItems": 30,
+                "uniqueItems": true
+              },
+              "effective": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/effective"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "audience": {
+                "const": "author"
+              },
+              "payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "description",
+                  "related_version_ids"
+                ],
+                "properties": {
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "related_version_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128,
+                      "pattern": "^[A-Za-z0-9_.:-]+$"
+                    },
+                    "minItems": 0,
+                    "maxItems": 30,
+                    "uniqueItems": true
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 100
+    }
+  },
+  "$defs": {
+    "entity_ref": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "entity_id",
+            "unresolved_name"
+          ],
+          "properties": {
+            "entity_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "unresolved_name": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "entity_id",
+            "unresolved_name"
+          ],
+          "properties": {
+            "entity_id": {
+              "type": "null"
+            },
+            "unresolved_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision_id",
+        "sha256",
+        "start_utf16",
+        "end_utf16",
+        "quote"
+      ],
+      "properties": {
+        "revision_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "start_utf16": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_utf16": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        }
+      }
+    },
+    "effective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_boundary",
+        "temporal_mode",
+        "world_from_id",
+        "world_to_id",
+        "reveal_boundary_id",
+        "hide_boundary_id"
+      ],
+      "properties": {
+        "source_boundary": {
+          "enum": [
+            "entry",
+            "exit"
+          ]
+        },
+        "temporal_mode": {
+          "enum": [
+            "world",
+            "atemporal"
+          ]
+        },
+        "world_from_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "world_to_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reveal_boundary_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hide_boundary_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "target_ref": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version_id",
+            "proposal_id"
+          ],
+          "properties": {
+            "version_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "proposal_id": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version_id",
+            "proposal_id"
+          ],
+          "properties": {
+            "version_id": {
+              "type": "null"
+            },
+            "proposal_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "source": {
+    "scene_id": "scene-ch10",
+    "revision_id": "rev-ch10-1",
+    "sha256": "9cef87adcc1c16e53219e0471634a16dd6bff14c5780083156d9b4e2a9f2cc6e"
+  },
+  "coverage": [
+    {
+      "start_utf16": 0,
+      "end_utf16": 47
+    }
+  ],
+  "items": [
+    {
+      "proposal_id": "proposal-injury-event",
+      "kind": "event",
+      "evidence": [
+        {
+          "revision_id": "rev-ch10-1",
+          "sha256": "9cef87adcc1c16e53219e0471634a16dd6bff14c5780083156d9b4e2a9f2cc6e",
+          "start_utf16": 0,
+          "end_utf16": 47,
+          "quote": "Mara's right hand was crushed beneath the gate."
+        }
+      ],
+      "certainty": "explicit",
+      "reason": "The sentence directly describes a physical injury.",
+      "depends_on": [],
+      "effective": {
+        "source_boundary": "exit",
+        "temporal_mode": "world",
+        "world_from_id": "world-101",
+        "world_to_id": null,
+        "reveal_boundary_id": "boundary-ch10-exit",
+        "hide_boundary_id": null
+      },
+      "audience": "restricted",
+      "payload": {
+        "title": "Mara injures her right hand",
+        "description": "Mara suffers a crushing injury to her right hand beneath the gate.",
+        "participants": [
+          {
+            "entity": {
+              "entity_id": "entity-mara",
+              "unresolved_name": null
+            },
+            "role": "injured"
+          }
+        ]
+      }
+    },
+    {
+      "proposal_id": "proposal-hand-state",
+      "kind": "state",
+      "evidence": [
+        {
+          "revision_id": "rev-ch10-1",
+          "sha256": "9cef87adcc1c16e53219e0471634a16dd6bff14c5780083156d9b4e2a9f2cc6e",
+          "start_utf16": 0,
+          "end_utf16": 47,
+          "quote": "Mara's right hand was crushed beneath the gate."
+        }
+      ],
+      "certainty": "explicit",
+      "reason": "The described injury supports a damaged-hand state; duration still needs author review.",
+      "depends_on": [
+        "proposal-injury-event"
+      ],
+      "effective": {
+        "source_boundary": "exit",
+        "temporal_mode": "world",
+        "world_from_id": "world-101",
+        "world_to_id": null,
+        "reveal_boundary_id": "boundary-ch10-exit",
+        "hide_boundary_id": null
+      },
+      "audience": "restricted",
+      "payload": {
+        "entity": {
+          "entity_id": "entity-mara",
+          "unresolved_name": null
+        },
+        "attribute": "hand_injury",
+        "value": "DAMAGED",
+        "replaces_version_id": null
+      }
+    }
+  ]
+}
